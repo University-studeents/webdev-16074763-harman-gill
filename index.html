@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Community Wellbeing Hub</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="60 60 280 280">
+      <circle cx="200" cy="200" r="138" fill="var(--sage)" stroke="var(--teal)" stroke-width="8" />
+      <circle cx="160" cy="135" r="19" fill="var(--teal)" />
+      <path d="M126 240 Q126 165 160 165 Q194 165 194 240 Z" fill="var(--teal)" />
+      <circle cx="240" cy="135" r="19" fill="var(--coral)" />
+      <path d="M206 240 Q206 165 240 165 Q274 165 274 240 Z" fill="var(--coral)" />
+      <circle cx="200" cy="190" r="13" fill="var(--gold)" />
+      <path d="M180 240 Q180 205 200 205 Q220 205 220 240 Z" fill="var(--gold)" />
+      <path d="M112 262 Q200 322 288 262" fill="none" stroke="var(--teal)" stroke-width="10" stroke-linecap="round" />
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="hdr">
+    <div class="wrap">
+      <a class="brand" href="#home" aria-label="Community Wellbeing Hub, home">
+        <svg role="img" aria-hidden="true">
+          <use href="#mark" />
+        </svg>
+        <b>Community <span>Wellbeing Hub</span></b>
+      </a>
+      <button class="iconbtn" id="menuBtn" aria-expanded="false" aria-controls="nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+          stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+        <span>Menu</span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#events">Events</a>
+        <a href="#book">Book</a>
+        <a href="#news">News</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="tools" role="group" aria-label="Reading options">
+        <button class="iconbtn" id="smaller" aria-label="Make text smaller">A&minus;</button>
+        <button class="iconbtn" id="larger" aria-label="Make text larger">A+</button>
+      </div>
+    </div>
+  </header>
+</body>
