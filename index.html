@@ -71,3 +71,189 @@
     <div class="fact"><b>Step-free access</b>Quiet room, hearing loop and accessible toilets.</div>
   </div>
 </div></section>
+
+<!-- SERVICES -->
+<section id="services"><div class="wrap">
+  <div class="sechead">
+    <p class="eyebrow">Service directory</p>
+    <h2>Find the right support</h2>
+    <p class="lead">Choose what you are looking for. Open a service to see what is included and how to join.</p>
+  </div>
+  <div class="chips" role="group" aria-label="Filter services and events" id="filters">
+    <button class="chip" data-f="all" aria-pressed="true">Everything</button>
+    <button class="chip" data-f="joint" aria-pressed="false">Joint pain and weight</button>
+    <button class="chip" data-f="child" aria-pressed="false">For my child</button>
+  </div>
+  <div class="accbar"><button class="btn ghost small" id="expand">Open all</button><button class="btn ghost small" id="collapse">Close all</button><span class="hint" id="svcCount" aria-live="polite"></span></div>
+  <div class="acc" id="acc"></div>
+</div></section>
+
+<!-- EVENTS -->
+<section id="events"><div class="wrap">
+  <div class="sechead">
+    <p class="eyebrow">What is on</p>
+    <h2>Events, workshops and activities</h2>
+    <p class="lead">Pick a date marked with a dot, or browse the full list for the month.</p>
+  </div>
+  <div class="cal-layout">
+    <div class="cal" role="group" aria-label="Event calendar">
+      <div class="cal-top">
+        <button class="iconbtn" id="prev" aria-label="Previous month">&larr;</button>
+        <h3 id="monthLabel" aria-live="polite"></h3>
+        <button class="iconbtn" id="next" aria-label="Next month">&rarr;</button>
+      </div>
+      <div class="grid" id="dows"></div>
+      <div class="grid" id="days"></div>
+      <p class="legend">Dot = event on that day. Gold outline = today.</p>
+    </div>
+    <div>
+      <div class="accbar"><h3 id="listTitle" style="flex:1;color:var(--teal)"></h3><button class="btn ghost small" id="clearDay" hidden>Show whole month</button></div>
+      <div class="events" id="evlist" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- BOOKING -->
+<section id="book"><div class="wrap">
+  <div class="sechead">
+    <p class="eyebrow">Booking</p>
+    <h2>Book your place in three short steps</h2>
+    <p class="lead">Choose a session, tell us who is coming, then check and confirm. This is a prototype, so nothing is sent.</p>
+  </div>
+  <div class="wiz">
+    <ol class="steps" id="steps" aria-label="Progress"><li>1. Session</li><li>2. Your details</li><li>3. Confirm</li></ol>
+    <form id="wizForm" novalidate>
+      <div id="s1">
+        <div class="field">
+          <label for="evSel">Which session would you like?</label>
+          <select id="evSel" required></select>
+          <span class="err" id="evErr" role="alert"></span>
+        </div>
+        <p class="hint" id="evInfo"></p>
+      </div>
+      <div id="s2" hidden>
+        <div class="field"><label for="fn">Full name</label><input id="fn" autocomplete="name" required><span class="err" id="fnErr" role="alert"></span></div>
+        <div class="field"><label for="em">Email address</label><input id="em" type="email" autocomplete="email" required><span class="hint">We use this to send your confirmation.</span><span class="err" id="emErr" role="alert"></span></div>
+        <div class="field"><label for="ph">Phone number (optional)</label><input id="ph" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="pp">How many people are coming?</label>
+          <select id="pp"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+        <fieldset style="border:0;padding:0;margin:0 0 1rem"><legend class="lbl">Anything we should prepare? (optional)</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="acc" value="Step-free access"> Step-free access</label>
+            <label><input type="checkbox" name="acc" value="Seating or rests during the session"> Seating or rests during the session</label>
+            <label><input type="checkbox" name="acc" value="Hearing loop"> Hearing loop</label>
+            <label><input type="checkbox" name="acc" value="Quiet space for my child"> Quiet space for my child</label>
+          </div></fieldset>
+      </div>
+      <div id="s3" hidden>
+        <p class="lbl" style="margin-bottom:.6rem">Please check your details</p>
+        <dl class="review" id="review"></dl>
+        <div class="checks"><label><input type="checkbox" id="ok"> I am happy for the hub to contact me about this booking.</label></div>
+        <span class="err" id="okErr" role="alert"></span>
+      </div>
+      <div class="wiz-nav">
+        <button type="button" class="btn ghost" id="back" hidden>Back</button>
+        <button type="button" class="btn" id="nextStep" style="margin-left:auto">Next</button>
+      </div>
+    </form>
+    <div class="done-box" id="done" hidden tabindex="-1">
+      <h3 style="color:var(--teal)">You are booked in</h3>
+      <p>Your reference is <b class="ref" id="ref"></b></p>
+      <p id="doneMsg"></p>
+      <button class="btn ghost small" id="again" style="justify-self:start">Make another booking</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- SHOP -->
+<section id="shop"><div class="wrap">
+  <div class="sechead">
+    <p class="eyebrow">Wellbeing shop</p>
+    <h2>Products to support your wellbeing</h2>
+    <p class="lead">Simple, affordable items for movement, healthy eating, family time and calm.</p>
+  </div>
+  <div class="chips" role="group" aria-label="Filter products" id="shopFilters">
+    <button class="chip" data-c="all" aria-pressed="true">All products</button>
+    <button class="chip" data-c="Movement" aria-pressed="false">Movement</button>
+    <button class="chip" data-c="Healthy eating" aria-pressed="false">Healthy eating</button>
+    <button class="chip" data-c="Children" aria-pressed="false">For children</button>
+    <button class="chip" data-c="Calm" aria-pressed="false">Calm and mind</button>
+  </div>
+  <div class="products" id="products"></div>
+  <div class="basket" id="basket">
+    <h3 style="color:var(--teal)">Your basket <span id="bCount" class="hint"></span></h3>
+    <div id="bItems"></div>
+    <form id="checkout" novalidate hidden>
+      <div class="field"><label for="ofn">Full name</label><input id="ofn" autocomplete="name"><span class="err" id="ofnErr" role="alert"></span></div>
+      <div class="field"><label for="oem">Email address</label><input id="oem" type="email" autocomplete="email"><span class="err" id="oemErr" role="alert"></span></div>
+      <button class="btn" type="submit">Place order</button>
+    </form>
+    <p id="orderOk" class="hint" role="status" tabindex="-1"></p>
+  </div>
+  <div class="panel revpanel" id="revPanel" hidden>
+    <h3 style="color:var(--teal)" id="revTitle"></h3>
+    <div id="revList"></div>
+    <form id="revForm" novalidate>
+      <div class="field"><label for="rvn">Your name</label><input id="rvn" autocomplete="name"></div>
+      <div class="field"><label for="rvr">Rating</label><select id="rvr"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div>
+      <div class="field"><label for="rvt">Your review</label><textarea id="rvt"></textarea><span class="err" id="rvtErr" role="alert"></span></div>
+      <button class="btn" type="submit" style="justify-self:start">Submit review</button>
+    </form>
+    <button class="btn ghost small" id="revClose" type="button" style="margin-top:.8rem">Close reviews</button>
+  </div>
+</div></section>
+
+<!-- NEWS -->
+<section id="news"><div class="wrap">
+  <div class="sechead">
+    <p class="eyebrow">Community</p>
+    <h2>News and success stories</h2>
+    <p class="lead">Updates from the hub and stories from residents. Names and stories here are examples for this prototype.</p>
+  </div>
+  <div class="cards">
+    <article class="card story"><div class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg></div>
+      <div class="in"><span class="tag">Success story</span><h3>Back to the garden, pain-free enough</h3><p>Maddison joined Gentle Joints Movement in the autumn. After ten weeks she is walking further and gardening again at weekends.</p></div></article>
+    <article class="card story"><div class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.2"/><path d="M3 20v-3a5 5 0 0 1 10 0v3M14 20v-2a4 4 0 0 1 7 0v2"/></svg></div>
+      <div class="in"><span class="tag">Success story</span><h3>A calmer start for our little one</h3><p>Eva found the Parent and Toddler Sensory Session on the hub website and now meets two other parents every week.</p></div></article>
+    <article class="card"><div class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div>
+      <div class="in"><time datetime="2026-12-01">1 December 2026</time><span class="tag">News</span><h3>Winter timetable now live</h3><p>New evening classes and a weekend family morning have been added to the calendar.</p></div></article>
+    <article class="card"><div class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10l8-6 8 6v10z"/><path d="M10 20v-6h4v6"/></svg></div>
+      <div class="in"><time datetime="2026-11-20">20 November 2026</time><span class="tag">News</span><h3>Quiet room opens at the hub</h3><p>A calm, low-light room is now available for anyone who needs a break during a session.</p></div></article>
+  </div>
+</div></section>
+
+<!-- CONTACT -->
+<section id="contact"><div class="wrap">
+  <div class="sechead">
+    <p class="eyebrow">Contact and support</p>
+    <h2>We are happy to help</h2>
+    <p class="lead">Ask a question, request support, or tell us how we can make the hub easier to use.</p>
+  </div>
+  <div class="contact">
+    <div class="panel">
+      <h3 style="color:var(--teal)">Visit or call</h3>
+      <p><b>Community Wellbeing Hub</b><br>12 Market Lane, Your Town (example address)</p>
+      <p><b>Phone:</b> 01234 567890 (example)<br><b>Email:</b> hello@wellbeinghub.example</p>
+      <p><b>Opening hours:</b> Monday to Saturday, 9:00 to 18:00</p>
+      <div class="help"><b>Need urgent help?</b> In an emergency call 999. For health advice call NHS 111. You can talk to Samaritans at any time on 116 123.</div>
+    </div>
+    <form class="panel" id="cForm" novalidate>
+      <div class="field"><label for="cn">Your name</label><input id="cn" autocomplete="name"></div>
+      <div class="field"><label for="ce">Email address</label><input id="ce" type="email" autocomplete="email"><span class="err" id="ceErr" role="alert"></span></div>
+      <div class="field"><label for="ct">How can we help?</label>
+        <select id="ct"><option>Question about a service</option><option>Help with booking</option><option>Access needs</option><option>Feedback</option></select></div>
+      <div class="field"><label for="cm">Your message</label><textarea id="cm"></textarea><span class="err" id="cmErr" role="alert"></span></div>
+      <button class="btn" type="submit" style="justify-self:start">Send message</button>
+      <p id="cOk" class="hint" role="status"></p>
+    </form>
+  </div>
+</div></section>
+</main>
+
+
+<script src="script.js"></script>
+<script src="data.js"></script>
+<script src="shop.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
