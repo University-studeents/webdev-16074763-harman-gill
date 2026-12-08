@@ -82,10 +82,155 @@
 
   /* ---------- filters ---------- */
   function setFilter(f) {
-    filter = f;
+    var filter = f;
     $$("#filters .chip").forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.f === f) });
     renderServices(); renderCalendar(); renderEvents(); fillSelect();
   }
   $("#filters").addEventListener("click", function (e) { var c = e.target.closest(".chip"); if (c) setFilter(c.dataset.f) });
   $$(".path").forEach(function (b) { b.addEventListener("click", function () { setFilter(b.dataset.go); $("#services").scrollIntoView() }) });
+/* ---------- services accordion ---------- */
+  function renderServices() {
+    var list = SERVICES.filter(function (s) { return match(s.aud) });
+    $("#acc").innerHTML = list.map(function (s, i) {
+      return '<details class="svc"' + (i === 0 ? " open" : "") + '><summary><h3>' + esc(s.title) + '</h3><span class="tag">' + esc(s.tag) + '</span></summary>' +
+        '<div class="svc-body"><p>' + esc(s.sum) + '</p><ul>' + s.items.map(function (x) { return "<li>" + esc(x) + "</li>" }).join("") + '</ul><p><b>How to join:</b> ' + esc(s.how) + '</p>' +
+        '<a class="btn small" href="#events">See related events</a></div></details>';
+    }).join("");
+    $("#svcCount").textContent = list.length + " of " + SERVICES.length + " services shown";
+  }
+  $("#expand").addEventListener("click", function () { $$("#acc details").forEach(function (d) { d.open = true }) });
+  $("#collapse").addEventListener("click", function () { $$("#acc details").forEach(function (d) { d.open = false }) });
+
+  /* ---------- calendar ---------- */
+  $("#dows").innerHTML = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(function (d) { return '<div class="dow" aria-hidden="true">' + d + "</div>" }).join("");
+  function monthEvents() {
+    var y = MONTHS[mi][0], m = MONTHS[mi][1];
+    return EVENTS.filter(function (e) { var p = e.d.split("-"); return +p[0] === y && +p[1] - 1 === m && match(e.aud) })
+  }
+  function renderCalendar() {
+    var y = MONTHS[mi][0], m = MONTHS[mi][1];
+    $("#monthLabel").textContent = new Date(y, m, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    $("#prev").disabled = mi === 0; $("#next").disabled = mi === MONTHS.length - 1;
+    var first = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate(), evs = monthEvents(), html = "";
+    for (var i = 0; i < first; i++)html += "<div></div>";
+    for (var d = 1; d <= n; d++) {
+      var iso = y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+      var c = evs.filter(function (e) { return e.d === iso }).length;
+      html += '<button type="button" class="day' + (c ? " has" : "") + (iso === TODAY ? " today" : "") + '" data-d="' + iso + '" aria-pressed="' + (selDay === iso) + '"' + (c ? "" : " disabled") +
+        ' aria-label="' + fmtDate(iso, { weekday: "long", day: "numeric", month: "long" }) + (c ? ", " + c + " event" + (c > 1 ? "s" : "") : ", no events") + '">' + d + "</button>";
+    }
+    $("#days").innerHTML = html;
+  }
+  $("#days").addEventListener("click", function (e) {
+    var b = e.target.closest(".day"); if (!b || b.disabled) return;
+    selDay = selDay === b.dataset.d ? null : b.dataset.d; renderCalendar(); renderEvents();
+    var f = $('.day[data-d="' + selDay + '"]'); if (f) f.focus();
+  });
+  $("#prev").addEventListener("click", function () { if (mi > 0) { mi--; selDay = null; renderCalendar(); renderEvents() } });
+  $("#next").addEventListener("click", function () { if (mi < MONTHS.length - 1) { mi++; selDay = null; renderCalendar(); renderEvents() } });
+  $("#clearDay").addEventListener("click", function () { selDay = null; renderCalendar(); renderEvents() });
+
+  function renderEvents() {
+    var evs = monthEvents().filter(function (e) { return !selDay || e.d === selDay });
+    var lab = new Date(MONTHS[mi][0], MONTHS[mi][1], 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    $("#listTitle").textContent = selDay ? fmtDate(selDay, { weekday: "long", day: "numeric", month: "long" }) : "All events in " + lab;
+    $("#clearDay").hidden = !selDay;
+    $("#evlist").innerHTML = evs.length ? evs.map(function (e) {
+      return '<article class="ev"><div class="ev-date"><b>' + fmtDate(e.d, { day: "numeric" }) + '</b><span>' + fmtDate(e.d, { weekday: "short" }) + '</span></div>' +
+        '<div><h3>' + esc(e.title) + '</h3><p>' + esc(e.desc) + '</p><div class="meta"><span class="tag">' + esc(e.cat) + '</span><span class="tag">' + e.t + '</span><span class="tag">' + esc(e.place) + '</span><span class="tag">' + e.spaces + ' places</span></div></div>' +
+        '<button class="btn small" data-book="' + e.id + '">Book</button></article>';
+    }).join("") : '<p class="empty">No events match this choice. Try another month or choose Everything.</p>';
+  }
+  $("#evlist").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-book]"); if (!b) return;
+    restart(); $("#evSel").value = b.dataset.book; showInfo(); $("#book").scrollIntoView();
+  });
+
+  /* ---------- booking wizard ---------- */
+  var step = 1;
+  function fillSelect() {
+    var cur = $("#evSel").value;
+    var opts = EVENTS.filter(function (e) { return match(e.aud) });
+    $("#evSel").innerHTML = '<option value="">Choose a session</option>' + opts.map(function (e) {
+      return '<option value="' + e.id + '">' + fmtDate(e.d, { weekday: "short", day: "numeric", month: "short" }) + ", " + e.t + " - " + esc(e.title) + "</option>"
+    }).join("");
+    if (opts.some(function (e) { return e.id === cur })) $("#evSel").value = cur;
+    showInfo();
+  }
+  function evById(id) { return EVENTS.filter(function (e) { return e.id === id })[0] }
+  function showInfo() { var e = evById($("#evSel").value); $("#evInfo").textContent = e ? e.desc + " Location: " + e.place + ". " + e.spaces + " places." : "" }
+  $("#evSel").addEventListener("change", showInfo);
+
+  function setErr(id, msg, input) { $(id).textContent = msg || ""; if (input) { if (msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid") } }
+  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) }
+  function validate(n) {
+    var ok = true, first = null;
+    if (n === 1) { var s = $("#evSel"); if (!s.value) { setErr("#evErr", "Please choose a session to continue.", s); ok = false; first = s } else setErr("#evErr", "", s) }
+    if (n === 2) {
+      var f = $("#fn"), m = $("#em");
+      if (!f.value.trim()) { setErr("#fnErr", "Please enter your full name.", f); ok = false; first = first || f } else setErr("#fnErr", "", f);
+      if (!validEmail(m.value.trim())) { setErr("#emErr", "Please enter an email address like name@example.com.", m); ok = false; first = first || m } else setErr("#emErr", "", m);
+    }
+    if (n === 3) { var k = $("#ok"); if (!k.checked) { setErr("#okErr", "Please tick the box to confirm.", k); ok = false; first = k } else setErr("#okErr", "", k) }
+    if (first) first.focus();
+    return ok;
+  }
+  function showStep(n, focus) {
+    step = n;
+    [1, 2, 3].forEach(function (i) { $("#s" + i).hidden = i !== n });
+    $$("#steps li").forEach(function (li, i) { li.className = i + 1 < n ? "done" : i + 1 === n ? "cur" : ""; if (i + 1 === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current") });
+    $("#back").hidden = n === 1;
+    $("#nextStep").textContent = n === 3 ? "Confirm booking" : "Next";
+    if (n === 3) {
+      var e = evById($("#evSel").value), acc = $$('input[name="acc"]:checked').map(function (x) { return x.value });
+      $("#review").innerHTML = "<dt>Session</dt><dd>" + esc(e.title) + "</dd><dt>When</dt><dd>" + fmtDate(e.d, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + ", " + e.t + "</dd><dt>Where</dt><dd>" + esc(e.place) + "</dd><dt>Name</dt><dd>" + esc($("#fn").value.trim()) + "</dd><dt>Email</dt><dd>" + esc($("#em").value.trim()) + "</dd><dt>People</dt><dd>" + $("#pp").value + "</dd><dt>Prepare</dt><dd>" + (acc.length ? esc(acc.join(", ")) : "Nothing extra") + "</dd>";
+    }
+    var h = $("#s" + n); var t = h.querySelector("select,input"); if (focus && t && n !== 3) t.focus();
+  }
+  $("#nextStep").addEventListener("click", function () {
+    if (!validate(step)) return;
+    if (step < 3) { showStep(step + 1, true); return }
+    var e = evById($("#evSel").value);
+    $("#ref").textContent = "CWH-" + String(Math.floor(10000 + Math.random() * 89999));
+    $("#doneMsg").textContent = "Thank you, " + $("#fn").value.trim().split(" ")[0] + ". We would send a confirmation to " + $("#em").value.trim() + " for " + e.title + " on " + fmtDate(e.d, { day: "numeric", month: "long" }) + " at " + e.t + ". (Prototype: nothing was actually sent.)";
+    $("#wizForm").hidden = true; $("#steps").hidden = true; $("#done").hidden = false; $("#done").focus();
+  });
+  $("#back").addEventListener("click", function () { if (step > 1) showStep(step - 1, true) });
+  function restart() {
+    $("#wizForm").hidden = false; $("#steps").hidden = false; $("#done").hidden = true; $("#wizForm").reset();
+    ["#evErr", "#fnErr", "#emErr", "#okErr"].forEach(function (i) { setErr(i, "") }); showStep(1)
+  }
+  $("#again").addEventListener("click", function () { restart(); $("#evSel").focus() });
+  $("#wizForm").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName !== "TEXTAREA") { e.preventDefault(); $("#nextStep").click() } });
+
+  /* ---------- contact ---------- */
+  $("#cForm").addEventListener("submit", function (e) {
+    e.preventDefault(); var em = $("#ce"), m = $("#cm"), ok = true;
+    if (!validEmail(em.value.trim())) { setErr("#ceErr", "Please enter an email address like name@example.com.", em); ok = false } else setErr("#ceErr", "", em);
+    if (!m.value.trim()) { setErr("#cmErr", "Please write a short message.", m); ok = false } else setErr("#cmErr", "", m);
+    if (!ok) { $("#cOk").textContent = ""; return }
+    $("#cOk").textContent = "Thank you. In the live site we would reply within two working days. (Prototype: nothing was sent.)";
+    $("#cForm").reset();
+  });
+
+  /* ---------- init ---------- */
+  renderServices(); renderCalendar(); renderEvents(); fillSelect(); showStep(1);
+})();
+
+/* ===== effects: mouse-following glow ===== */
+(function () {
+  if (!window.matchMedia || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  var hero = document.querySelector("#home");
+  if (hero) hero.addEventListener("pointermove", function (e) {
+    var r = hero.getBoundingClientRect();
+    hero.style.setProperty("--hx", (e.clientX - r.left) + "px");
+    hero.style.setProperty("--hy", (e.clientY - r.top) + "px");
+  });
+  document.addEventListener("pointermove", function (e) {
+    var el = e.target.closest && e.target.closest(".card,.path,.ev,details.svc,.panel");
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    el.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
 })();
