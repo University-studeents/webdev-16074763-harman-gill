@@ -1,0 +1,103 @@
+/* Layout: sticky header with hamburger on mobile; one long page of sections (home, services accordion, calendar + list, booking wizard, news cards, contact). Teal/coral/gold from the hub logo. */
+:root {
+    --bg: #FBF6EE;
+    --surface: #FFFFFF;
+    --sage: #DCEBE4;
+    --fg: #1F2A28;
+    --muted: #46564F;
+    --teal: #0F5257;
+    --on-teal: #FFFFFF;
+    --coral: #B24A33;
+    --gold: #E8A93B;
+    --line: #C9D6D0;
+    --focus: #0B5BD3;
+    --ok: #1B6B3A;
+    --err: #B3261E;
+    --font-body: "Atkinson Hyperlegible", Verdana, "Trebuchet MS", sans-serif;
+    --font-head: Georgia, "Times New Roman", serif;
+    --fs: 1;
+}
+
+@media (prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #0F1F1E;
+        --surface: #172B2A;
+        --sage: #1E3937;
+        --fg: #EEF3F0;
+        --muted: #B7C7C1;
+        --teal: #86D6CF;
+        --on-teal: #0A2120;
+        --coral: #F29E87;
+        --line: #2E4947;
+        --focus: #8DB8FF;
+        --ok: #7FD9A0;
+        --err: #FF9C94;
+        color-scheme: dark
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg: #0F1F1E;
+    --surface: #172B2A;
+    --sage: #1E3937;
+    --fg: #EEF3F0;
+    --muted: #B7C7C1;
+    --teal: #86D6CF;
+    --on-teal: #0A2120;
+    --coral: #F29E87;
+    --line: #2E4947;
+    --focus: #8DB8FF;
+    --ok: #7FD9A0;
+    --err: #FF9C94;
+    color-scheme: dark
+}
+
+* {
+    box-sizing: border-box
+}
+
+[hidden] {
+    display: none !important
+}
+
+html {
+    color-scheme: light
+}
+
+body {
+    margin: 0
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem
+}
+
+body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: calc(1.0625rem*var(--fs));
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 30;
+    background: var(--surface)
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-head);
+    line-height: 1.2;
+    text-wrap: balance;
+    margin: 0
+}
