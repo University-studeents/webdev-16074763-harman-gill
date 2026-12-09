@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Staff login | Community Wellbeing Hub</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="mark" viewBox="60 60 280 280">
+            <circle cx="200" cy="200" r="138" fill="var(--sage)" stroke="var(--teal)" stroke-width="8" />
+            <circle cx="160" cy="135" r="19" fill="var(--teal)" />
+            <path d="M126 240 Q126 165 160 165 Q194 165 194 240 Z" fill="var(--teal)" />
+            <circle cx="240" cy="135" r="19" fill="var(--coral)" />
+            <path d="M206 240 Q206 165 240 165 Q274 165 274 240 Z" fill="var(--coral)" />
+            <circle cx="200" cy="190" r="13" fill="var(--gold)" />
+            <path d="M180 240 Q180 205 200 205 Q220 205 220 240 Z" fill="var(--gold)" />
+            <path d="M112 262 Q200 322 288 262" fill="none" stroke="var(--teal)" stroke-width="10"
+                stroke-linecap="round" />
+        </symbol>
+    </svg>
+    <header class="hdr">
+        <div class="wrap">
+            <a class="brand" href="index.html#shop" aria-label="Community Wellbeing Hub, back to the website"><svg
+                    role="img" aria-hidden="true">
+                    <use href="#mark" />
+                </svg><b>Community <span>Wellbeing Hub</span></b></a>
+            <div class="tools" style="margin-left:auto"><a class="iconbtn stafflink" href="index.html#shop">View
+                    shop</a><span id="authArea" class="authArea"></span></div>
+        </div>
+    </header>
+    <main id="main">
+        <section>
+            <div class="wrap">
+                <div id="loginPage">
+                    <div class="sechead">
+                        <p class="eyebrow">Staff only</p>
+                        <h1 style="font-size:clamp(1.8rem,4vw,2.4rem)">Admin login</h1>
+                        <p class="lead">Sign in to manage the shop.</p>
+                    </div>
+                    <form class="panel" id="login" novalidate style="max-width:440px">
+                        <div class="field"><label for="user">Username</label><input id="user" autocomplete="username">
+                        </div>
+                        <div class="field"><label for="pass">Password</label><input id="pass" type="password"
+                                autocomplete="current-password"></div>
+                        <span class="err" id="loginErr" role="alert"></span>
+                        <button class="btn" type="submit" style="justify-self:start">Sign in</button>
+                    </form>
+                </div>
+                <div id="dash" hidden>
+                    <div class="sechead">
+                        <p class="eyebrow">Shop administration</p>
+                        <h1 style="font-size:clamp(1.8rem,4vw,2.4rem)">Manage the shop</h1>
+                        <p class="lead">Change prices, offers, stock and photos. Changes appear on the shop straight
+                            away.</p>
+                    </div>
+                    <div class="adm-top">
+                        <div class="tabs" role="group" aria-label="Admin sections">
+                            <button class="chip" data-t="prod" aria-pressed="true">Products and stock</button>
+                            <button class="chip" data-t="ord" aria-pressed="false">Orders</button>
+                            <button class="chip" data-t="rev" aria-pressed="false">Reviews</button>
+                        </div>
+                        <button class="btn ghost small" id="logout" type="button">Sign out</button>
+                    </div>
+                    <div class="facts" id="stats" style="margin-top:0"></div>
+                    <p id="admMsg" class="hint" role="status" style="margin:.8rem 0"></p>
+                    <div id="tProd">
+                        <div class="tablewrap">
+                            <table class="adm">
+                                <thead>
+                                    <tr>
+                                        <th>Photo</th>
+                                        <th>Product</th>
+                                        <th>Price (&pound;)</th>
+                                        <th>Offer (% off)</th>
+                                        <th>Stock</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pBody"></tbody>
+                            </table>
+                        </div>
+                        <form class="panel" id="addForm" novalidate style="margin-top:1.2rem">
+                            <h2 style="font-size:1.3rem">Add a product</h2>
+                            <div class="field"><label for="apn">Product name</label><input id="apn"></div>
+                            <div class="field"><label for="apd">Short description</label><input id="apd"></div>
+                            <div class="field"><label for="app">Price (&pound;)</label><input id="app" type="number"
+                                    step="0.01" min="0"></div>
+                            <div class="field"><label for="aps">Quantity in stock</label><input id="aps" type="number"
+                                    min="0" step="1"></div>
+                            <div class="field"><label for="apc">Category</label><select id="apc">
+                                    <option>Movement</option>
+                                    <option>Healthy eating</option>
+                                    <option>Children</option>
+                                    <option>Calm</option>
+                                </select></div>
+                            <div class="field"><label for="api">Photo</label><input id="api" type="file"
+                                    accept="image/*"></div>
+                            <span class="err" id="addErr" role="alert"></span>
+                            <button class="btn" type="submit" style="justify-self:start">Add product</button>
+                        </form>
+                    </div>
+                    <div id="tOrd" hidden></div>
+                    <div id="tRev" hidden></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>
